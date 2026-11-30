@@ -16,7 +16,9 @@ class HomeScreen extends ConsumerWidget {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Text(context.l10n.navBarHome),
-            Text("Hello ${ref.read(authControllerProvider).value!.firstName}"),
+            Text(
+              "Hello ${ref.read(authControllerProvider).value!.fullName.split(" ")[0]}",
+            ),
           ],
         ),
       ),

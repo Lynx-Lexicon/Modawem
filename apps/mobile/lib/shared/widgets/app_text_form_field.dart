@@ -1,7 +1,5 @@
-import 'package:material_ui/material_ui.dart';
-
 import 'package:flutter/services.dart';
-
+import 'package:material_ui/material_ui.dart';
 import 'package:modawem_app/core/theme/colors/app_tokens.dart';
 
 class AppTextFormField extends FormField<String> {
@@ -18,6 +16,7 @@ class AppTextFormField extends FormField<String> {
     String? labelText,
     Widget? leading,
     Widget? trailing,
+    bool obscureText = false,
   }) : super(
          builder: (field) {
            final state = field as _AppTextFormFieldState;
@@ -178,6 +177,7 @@ class AppTextFormField extends FormField<String> {
                                        controller: state._innerController,
                                        focusNode: state._innerFocusNode,
                                        keyboardType: keyboardType,
+                                       obscureText: obscureText,
                                        style: theme.textTheme.bodyLarge!
                                            .copyWith(fontSize: 24),
                                        decoration: InputDecoration.collapsed(

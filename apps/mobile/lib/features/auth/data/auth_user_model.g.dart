@@ -9,11 +9,11 @@ part of 'auth_user_model.dart';
 _AuthUserModel _$AuthUserModelFromJson(Map<String, dynamic> json) =>
     _AuthUserModel(
       id: json['id'] as String,
-      firstName: json['firstName'] as String,
-      lastName: json['lastName'] as String,
-      role: $enumDecode(_$UserRoleEnumMap, json['role']),
+      fullName: json['fullName'] as String,
+      passwordHash: json['password_hash'] as String,
       email: json['email'] as String? ?? '',
       phone: json['phone'] as String? ?? '',
+      role: $enumDecode(_$UserRoleEnumMap, json['role']),
       avatarUrl: json['avatar_url'] as String? ?? '',
       isVerified: json['is_verified'] as bool? ?? false,
     );
@@ -21,11 +21,11 @@ _AuthUserModel _$AuthUserModelFromJson(Map<String, dynamic> json) =>
 Map<String, dynamic> _$AuthUserModelToJson(_AuthUserModel instance) =>
     <String, dynamic>{
       'id': instance.id,
-      'firstName': instance.firstName,
-      'lastName': instance.lastName,
-      'role': _$UserRoleEnumMap[instance.role]!,
+      'fullName': instance.fullName,
+      'password_hash': instance.passwordHash,
       'email': instance.email,
       'phone': instance.phone,
+      'role': _$UserRoleEnumMap[instance.role]!,
       'avatar_url': instance.avatarUrl,
       'is_verified': instance.isVerified,
     };

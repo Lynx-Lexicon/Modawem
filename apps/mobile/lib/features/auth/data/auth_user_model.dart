@@ -9,11 +9,11 @@ enum UserRole { patient, prescriber, admin, caregiver, unknown }
 abstract class AuthUserModel with _$AuthUserModel {
   const factory AuthUserModel({
     required String id,
-    required String firstName,
-    required String lastName,
-    required UserRole role,
+    required String fullName,
+    @JsonKey(name: "password_hash") required String passwordHash,
     @Default('') String email,
     @Default('') String phone,
+    required UserRole role,
     @JsonKey(name: "avatar_url") @Default('') String avatarUrl,
     @JsonKey(name: "is_verified") @Default(false) bool isVerified,
   }) = _AuthUserModel;

@@ -1,5 +1,4 @@
 import 'package:material_ui/material_ui.dart';
-
 import 'package:modawem_app/core/theme/colors/app_tokens.dart';
 
 enum ThemeType {
@@ -19,12 +18,12 @@ abstract final class AppTheme {
     AppTokens tokens,
     Locale locale,
   ) {
-    final bool isArabic = locale.languageCode == "ar";
+    // final bool isArabic = locale.languageCode == "ar";
 
     final ThemeData base = ThemeData(
       useMaterial3: true,
       brightness: brightness,
-      fontFamily: isArabic ? 'Beiruti' : null,
+      fontFamily: 'Beiruti',
       colorScheme: ColorScheme.fromSeed(
         brightness: brightness,
         seedColor: tokens.surfacePrimary,

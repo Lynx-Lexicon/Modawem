@@ -1,7 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-
 import 'package:modawem_app/core/router/routes.dart';
 import 'package:modawem_app/features/auth/auth_controller.dart';
 import 'package:modawem_app/features/auth/data/auth_user_model.dart';
@@ -16,7 +15,7 @@ final routerProvider = Provider((ref) {
 
   ref.onDispose(authListenable.dispose);
 
-  ref.listen(authControllerProvider, (t, newValue) {
+  ref.listen(authControllerProvider, (_, newValue) {
     authListenable.value = newValue;
   });
 
@@ -25,12 +24,14 @@ final routerProvider = Provider((ref) {
     initialLocation: const HomeRoute().location,
     refreshListenable: authListenable,
     redirect: (context, state) {
-      final isAuthorized = ref.read(authControllerProvider).value != null;
+      final isAuthorized = ref
+          .read(authControllerProvider)
+          .value != null;
       final isPublic = publicRoutes.any(
-        (r) => state.matchedLocation == r.location,
+            (r) => state.matchedLocation == r.location,
       );
       final isAuthForbidden = authForbiddenRoutes.any(
-        (r) => r.location == state.matchedLocation,
+            (r) => r.location == state.matchedLocation,
       );
 
       if (!isAuthorized && !isPublic) {

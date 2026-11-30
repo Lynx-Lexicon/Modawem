@@ -1,14 +1,15 @@
 import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:modawem_app/features/auth/data/auth_repository.dart';
 import 'package:modawem_app/features/auth/data/auth_user_model.dart';
 
-import 'package:modawem_app/features/auth/data/mock_auth_repository.dart';
-
 class AuthController extends AsyncNotifier<AuthUserModel?> {
+  AuthRepository get _authRepo => ref.read(authRepositoryProvider);
+
   @override
   Future<AuthUserModel?> build() async {
-    final authRepo = ref.read(mockAuthRepositoryProvider);
+    final authRepo = _authRepo;
 
     // TODO: Get tokens from store
     final String? accessToken = await (() async {
@@ -21,17 +22,45 @@ class AuthController extends AsyncNotifier<AuthUserModel?> {
       return null;
     }
 
-    final currentUser = await authRepo.getCurrentUser();
+    final currentUser = await authRepo.restoreSession();
 
     return currentUser;
   }
 
-  void login(String identifier, String passwoed) async {
+  void login(String identifier, String password) async {
     state = const AsyncLoading();
 
-    final authRepo = ref.read(mockAuthRepositoryProvider);
+    state = await AsyncValue.guard(() => _authRepo.login(identifier, password));
+  }
 
-    state = await AsyncValue.guard(() => authRepo.login(identifier, passwoed));
+  void signup({
+    required String fullName,
+    required String password,
+    String? email,
+    String? phone,
+    String? avatarUrl,
+  }) async {
+    state = const AsyncLoading();
+
+    state = await AsyncValue.guard(
+      () async => await _authRepo.signup(
+        fullName: fullName,
+        password: password,
+        avatarUrl: avatarUrl,
+        email: email,
+        phone: phone,
+      ),
+    );
+  }
+
+  void logout() async {
+    state = const AsyncLoading();
+
+    try {
+      await _authRepo.logout();
+    } finally {
+      state = const AsyncData(null);
+    }
   }
 }
 

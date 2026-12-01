@@ -2,8 +2,8 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:modawem_app/core/router/routes.dart';
-import 'package:modawem_app/features/auth/auth_controller.dart';
-import 'package:modawem_app/features/auth/data/auth_user_model.dart';
+import 'package:modawem_app/features/auth/controllers/auth_controller.dart';
+import 'package:modawem_app/features/auth/models/auth_user_model.dart';
 
 const List<GoRouteData> authForbiddenRoutes = [LoginRoute(), SignupRoute()];
 const List<GoRouteData> publicRoutes = [...authForbiddenRoutes];

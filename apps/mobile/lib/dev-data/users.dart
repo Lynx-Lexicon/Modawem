@@ -1,4 +1,4 @@
-import 'package:modawem_app/features/auth/data/auth_user_model.dart';
+import 'package:modawem_app/features/auth/models/auth_user_model.dart';
 
 final users = [
   const AuthUserModel(

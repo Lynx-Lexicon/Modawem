@@ -18,7 +18,7 @@ class AuthInterceptor extends QueuedInterceptor {
     }
 
     final String accessToken = await (() async {
-      Future.delayed((const Duration(seconds: 3)));
+      await Future.delayed((const Duration(seconds: 3)));
       return "access12345";
     })();
 
@@ -38,7 +38,7 @@ class AuthInterceptor extends QueuedInterceptor {
 
     try {
       final String refreshToken = await (() async {
-        Future.delayed((const Duration(seconds: 3)));
+        await Future.delayed((const Duration(seconds: 3)));
         return "refresh12345";
       })();
 

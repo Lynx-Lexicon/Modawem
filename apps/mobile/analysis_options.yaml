@@ -46,5 +46,8 @@ linter:
     # Prefer const constructors in immutable classes
     prefer_const_constructors_in_immutables: true
 
+    # Ensure awaiting future yielding functions
+    unawaited_futures: true
+
 # Additional information about this file can be found at
 # https://dart.dev/guides/language/analysis-options

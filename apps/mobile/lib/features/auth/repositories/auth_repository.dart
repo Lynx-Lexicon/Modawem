@@ -1,6 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:modawem_app/features/auth/data/auth_user_model.dart';
-import 'package:modawem_app/features/auth/data/mock_auth_repository.dart';
+import 'package:modawem_app/features/auth/models/auth_user_model.dart';
+import 'package:modawem_app/features/auth/repositories/mock_auth_repository.dart';
 
 abstract interface class AuthRepository {
   Future<AuthUserModel?> login(String identifier, String password);
@@ -15,7 +15,7 @@ abstract interface class AuthRepository {
 
   Future<void> logout();
 
-  Future<AuthUserModel> restoreSession();
+  Future<AuthUserModel?> restoreSession();
 }
 
 final authRepositoryProvider = Provider<MockAuthRepository>(

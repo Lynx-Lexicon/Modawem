@@ -1,9 +1,8 @@
-import 'package:material_ui/material_ui.dart';
-
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-
+import 'package:material_ui/material_ui.dart';
 import 'package:modawem_app/app.dart';
+import 'package:toastification/toastification.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -19,5 +18,7 @@ void main() {
     ),
   );
 
-  runApp(const ProviderScope(child: ModawemApp()));
+  runApp(
+    const ProviderScope(child: ToastificationWrapper(child: ModawemApp())),
+  );
 }

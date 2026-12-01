@@ -1,7 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:modawem_app/core/l10n/app_localizations_extension.dart';
-import 'package:modawem_app/features/auth/auth_controller.dart';
+import 'package:modawem_app/features/auth/controllers/auth_controller.dart';
 import 'package:modawem_app/shared/widgets/app_button.dart';
 
 class ProfileScreen extends ConsumerWidget {

@@ -15,6 +15,7 @@ mixin _$AppTokensTailorMixin on ThemeExtension<AppTokens> {
   Color get surfaceSecondary;
   Color get surfaceSecondaryStrong;
   Color get surfaceWhite;
+  Color get surfaceTertiaryWhite;
   Color get surfaceNeutral;
   Color get surfaceDisabled;
   Color get surfaceDanger;
@@ -27,6 +28,7 @@ mixin _$AppTokensTailorMixin on ThemeExtension<AppTokens> {
   Color get textAccentStrong;
   Color get textAccentStronger;
   Color get textAccentSubtle;
+  Color get textNeutralSubtler;
   Color get textNeutralStrong;
   Color get textDisabled;
   Color get textError;
@@ -41,6 +43,7 @@ mixin _$AppTokensTailorMixin on ThemeExtension<AppTokens> {
     Color? surfaceSecondary,
     Color? surfaceSecondaryStrong,
     Color? surfaceWhite,
+    Color? surfaceTertiaryWhite,
     Color? surfaceNeutral,
     Color? surfaceDisabled,
     Color? surfaceDanger,
@@ -53,6 +56,7 @@ mixin _$AppTokensTailorMixin on ThemeExtension<AppTokens> {
     Color? textAccentStrong,
     Color? textAccentStronger,
     Color? textAccentSubtle,
+    Color? textNeutralSubtler,
     Color? textNeutralStrong,
     Color? textDisabled,
     Color? textError,
@@ -67,6 +71,7 @@ mixin _$AppTokensTailorMixin on ThemeExtension<AppTokens> {
       surfaceSecondaryStrong:
           surfaceSecondaryStrong ?? this.surfaceSecondaryStrong,
       surfaceWhite: surfaceWhite ?? this.surfaceWhite,
+      surfaceTertiaryWhite: surfaceTertiaryWhite ?? this.surfaceTertiaryWhite,
       surfaceNeutral: surfaceNeutral ?? this.surfaceNeutral,
       surfaceDisabled: surfaceDisabled ?? this.surfaceDisabled,
       surfaceDanger: surfaceDanger ?? this.surfaceDanger,
@@ -81,6 +86,7 @@ mixin _$AppTokensTailorMixin on ThemeExtension<AppTokens> {
       textAccentStrong: textAccentStrong ?? this.textAccentStrong,
       textAccentStronger: textAccentStronger ?? this.textAccentStronger,
       textAccentSubtle: textAccentSubtle ?? this.textAccentSubtle,
+      textNeutralSubtler: textNeutralSubtler ?? this.textNeutralSubtler,
       textNeutralStrong: textNeutralStrong ?? this.textNeutralStrong,
       textDisabled: textDisabled ?? this.textDisabled,
       textError: textError ?? this.textError,
@@ -111,6 +117,11 @@ mixin _$AppTokensTailorMixin on ThemeExtension<AppTokens> {
         t,
       )!,
       surfaceWhite: Color.lerp(surfaceWhite, other.surfaceWhite, t)!,
+      surfaceTertiaryWhite: Color.lerp(
+        surfaceTertiaryWhite,
+        other.surfaceTertiaryWhite,
+        t,
+      )!,
       surfaceNeutral: Color.lerp(surfaceNeutral, other.surfaceNeutral, t)!,
       surfaceDisabled: Color.lerp(surfaceDisabled, other.surfaceDisabled, t)!,
       surfaceDanger: Color.lerp(surfaceDanger, other.surfaceDanger, t)!,
@@ -145,6 +156,11 @@ mixin _$AppTokensTailorMixin on ThemeExtension<AppTokens> {
       textAccentSubtle: Color.lerp(
         textAccentSubtle,
         other.textAccentSubtle,
+        t,
+      )!,
+      textNeutralSubtler: Color.lerp(
+        textNeutralSubtler,
+        other.textNeutralSubtler,
         t,
       )!,
       textNeutralStrong: Color.lerp(
@@ -184,6 +200,10 @@ mixin _$AppTokensTailorMixin on ThemeExtension<AppTokens> {
             const DeepCollectionEquality().equals(
               surfaceWhite,
               other.surfaceWhite,
+            ) &&
+            const DeepCollectionEquality().equals(
+              surfaceTertiaryWhite,
+              other.surfaceTertiaryWhite,
             ) &&
             const DeepCollectionEquality().equals(
               surfaceNeutral,
@@ -234,6 +254,10 @@ mixin _$AppTokensTailorMixin on ThemeExtension<AppTokens> {
               other.textAccentSubtle,
             ) &&
             const DeepCollectionEquality().equals(
+              textNeutralSubtler,
+              other.textNeutralSubtler,
+            ) &&
+            const DeepCollectionEquality().equals(
               textNeutralStrong,
               other.textNeutralStrong,
             ) &&
@@ -265,6 +289,7 @@ mixin _$AppTokensTailorMixin on ThemeExtension<AppTokens> {
       const DeepCollectionEquality().hash(surfaceSecondary),
       const DeepCollectionEquality().hash(surfaceSecondaryStrong),
       const DeepCollectionEquality().hash(surfaceWhite),
+      const DeepCollectionEquality().hash(surfaceTertiaryWhite),
       const DeepCollectionEquality().hash(surfaceNeutral),
       const DeepCollectionEquality().hash(surfaceDisabled),
       const DeepCollectionEquality().hash(surfaceDanger),
@@ -277,6 +302,7 @@ mixin _$AppTokensTailorMixin on ThemeExtension<AppTokens> {
       const DeepCollectionEquality().hash(textAccentStrong),
       const DeepCollectionEquality().hash(textAccentStronger),
       const DeepCollectionEquality().hash(textAccentSubtle),
+      const DeepCollectionEquality().hash(textNeutralSubtler),
       const DeepCollectionEquality().hash(textNeutralStrong),
       const DeepCollectionEquality().hash(textDisabled),
       const DeepCollectionEquality().hash(textError),

@@ -4,29 +4,43 @@ import 'package:modawem_app/core/theme/colors/app_tokens.dart';
 enum ButtonVariant { primary, secondary, tertiary }
 
 class VariantConfig {
-  const VariantConfig({this.bgColor, this.fgColor, this.disabledBgColor});
+  const VariantConfig({
+    this.bgColor,
+    required this.fgColor,
+    this.disabledBgColor,
+  });
 
   final Color? bgColor;
-  final Color? fgColor;
+  final Color fgColor;
   final Color? disabledBgColor;
 }
 
 class AppButton extends StatelessWidget {
   const AppButton({
     super.key,
-    this.variant = ButtonVariant.primary,
-    required this.label,
-    required this.onPressed,
-  });
+    required this._onPressed,
+    this._variant = ButtonVariant.primary,
+    this._label,
+    this._labelText,
+    this._bgColor,
+    this._fgColor,
+  }) : assert(
+         (_label != null) ^ (_labelText != null),
+         "You have to pass either a label widget or a labelText string, but not both!",
+       );
 
-  final String label;
-  final ButtonVariant variant;
-  final VoidCallback? onPressed;
+  final VoidCallback? _onPressed;
+  final ButtonVariant _variant;
+  final String? _labelText;
+  final Widget? _label;
+  final Color? _bgColor;
+  final Color? _fgColor;
 
   @override
   Widget build(BuildContext context) {
     final tokens = context.appTokens;
-    final isDisabled = onPressed == null;
+    final isDisabled = _onPressed == null;
+    final child = _label ?? Text(_labelText!);
 
     final Map<ButtonVariant, VariantConfig> buttonConfigMap = {
       ButtonVariant.primary: VariantConfig(
@@ -39,18 +53,18 @@ class AppButton extends StatelessWidget {
     };
 
     final VariantConfig(:bgColor, :fgColor, :disabledBgColor) =
-        buttonConfigMap[variant]!;
+        buttonConfigMap[_variant]!;
 
     return TextButton(
-      onPressed: onPressed,
+      onPressed: _onPressed,
       style: TextButton.styleFrom(
-        backgroundColor: bgColor,
+        backgroundColor: _bgColor ?? bgColor,
         disabledBackgroundColor: disabledBgColor,
-        foregroundColor: fgColor,
-        disabledForegroundColor: isDisabled && variant != ButtonVariant.primary
+        foregroundColor: _fgColor ?? fgColor,
+        disabledForegroundColor: isDisabled && _variant != ButtonVariant.primary
             ? tokens.surfaceDisabled
             : null,
-        side: variant == ButtonVariant.secondary
+        side: _variant == ButtonVariant.secondary
             ? BorderSide(
                 color: !isDisabled
                     ? tokens.surfacePrimary
@@ -63,17 +77,18 @@ class AppButton extends StatelessWidget {
             .copyWith(fontSize: 20, fontWeight: FontWeight.bold),
       ),
 
-      child: variant == ButtonVariant.tertiary && !isDisabled
+      child: _variant == ButtonVariant.tertiary && !isDisabled
+          // Tertiary Button's Underline
           ? Container(
               decoration: BoxDecoration(
                 border: BoxBorder.fromLTRB(
-                  bottom: BorderSide(width: 2, color: tokens.textAccent),
+                  bottom: BorderSide(width: 2, color: _fgColor ?? fgColor),
                 ),
               ),
 
-              child: Text(label),
+              child: child,
             )
-          : Text(label),
+          : child,
     );
   }
 }

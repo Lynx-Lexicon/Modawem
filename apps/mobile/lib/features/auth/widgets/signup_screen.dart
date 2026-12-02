@@ -43,11 +43,11 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
     await ref
         .read(signupControllerProvider.notifier)
         .submitSignup(
-          fullName: _fullName,
-          password: _password,
-          email: _email,
-          phone: _phone,
-        );
+      fullName: _fullName,
+      password: _password,
+      email: _email,
+      phone: _phone,
+    );
   }
 
   @override
@@ -94,7 +94,8 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
                         hintText: "محمد خالد",
                         leading: const Icon(Icons.person_outline_rounded),
                         initialValue: _fullName,
-                        onSaved: (v) => {
+                        onSaved: (v) =>
+                        {
                           setState(() {
                             if (v != null) _fullName = v;
                           }),
@@ -106,7 +107,8 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
                         hintText: "john.doe@example.com",
                         leading: const Icon(Icons.mail_outline_rounded),
                         initialValue: _email,
-                        onSaved: (v) => {
+                        onSaved: (v) =>
+                        {
                           setState(() {
                             if (v != null) _email = v;
                           }),
@@ -119,7 +121,8 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
                         hintText: "012345690",
                         leading: const Icon(Icons.phone_outlined),
                         initialValue: _phone,
-                        onSaved: (v) => {
+                        onSaved: (v) =>
+                        {
                           setState(() {
                             if (v != null) _phone = v;
                           }),
@@ -151,7 +154,8 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
                         ),
 
                         initialValue: _password,
-                        onSaved: (v) => {
+                        onSaved: (v) =>
+                        {
                           setState(() {
                             if (v != null) _password = v;
                           }),
@@ -183,7 +187,8 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
                         ),
 
                         initialValue: _confirmPassword,
-                        onSaved: (v) => {
+                        onSaved: (v) =>
+                        {
                           setState(() {
                             if (v != null) _confirmPassword = v;
                           }),
@@ -198,7 +203,9 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
                 SizedBox(
                   width: double.infinity,
                   child: AppButton(
-                    label: isSubmitting ? "جاري إنشاء الحساب..." : "إنشاء حساب",
+                    labelText: isSubmitting
+                        ? "جاري إنشاء الحساب..."
+                        : "إنشاء حساب",
                     onPressed: isSubmitting ? null : _submit,
                   ),
                 ),
@@ -218,7 +225,11 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
 
                     Text(
                       "أو",
-                      style: Theme.of(context).textTheme.labelLarge!.copyWith(
+                      style: Theme
+                          .of(context)
+                          .textTheme
+                          .labelLarge!
+                          .copyWith(
                         fontSize: 18,
                         color: context.appTokens.surfacePrimary,
                       ),
@@ -242,7 +253,7 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
 
                       child: AppButton(
                         variant: ButtonVariant.secondary,
-                        label: "التسجيل بواسطة جوجل",
+                        labelText: "التسجيل بواسطة جوجل",
                         onPressed: () {},
                       ),
                     ),
@@ -254,7 +265,7 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
 
                       child: AppButton(
                         variant: ButtonVariant.secondary,
-                        label: "لديك حساب؟ سجل الدخول الآن!",
+                        labelText: "لديك حساب؟ سجل الدخول الآن!",
                         onPressed: () {
                           const LoginRoute().go(context);
                         },

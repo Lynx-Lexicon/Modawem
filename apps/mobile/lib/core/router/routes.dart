@@ -6,7 +6,8 @@ import 'package:modawem_app/features/auth/widgets/login_screen.dart';
 import 'package:modawem_app/features/auth/widgets/signup_screen.dart';
 import 'package:modawem_app/features/history/history_screen.dart';
 import 'package:modawem_app/features/home/home_screen.dart';
-import 'package:modawem_app/features/insights/insights_screen.dart';
+
+// import 'package:modawem_app/features/insights/insights_screen.dart';
 import 'package:modawem_app/features/medications/medications_screen.dart';
 import 'package:modawem_app/features/profile/profile_screen.dart';
 import 'package:modawem_app/shared/shells/app_navbar_shell.dart';
@@ -14,12 +15,16 @@ import 'package:modawem_app/shared/shells/app_navbar_shell.dart';
 part 'routes.g.dart';
 
 part 'routes/login_route.dart';
+
 part 'routes/signup_route.dart';
 
 part 'branches/home_branch.dart';
+
 part 'branches/medications_branch.dart';
-part 'branches/insights_branch.dart';
+
+// part 'branches/insights_branch.dart';
 part 'branches/history_branch.dart';
+
 part 'branches/profile_branch.dart';
 
 @TypedStatefulShellRoute<AppNavBarShellRoute>(
@@ -46,11 +51,11 @@ part 'branches/profile_branch.dart';
     //
     // Insights
     //
-    TypedStatefulShellBranch<InsightsBranch>(
-      routes: [
-        TypedGoRoute<InsightsRoute>(path: "/insights", name: "insights"),
-      ],
-    ),
+    // TypedStatefulShellBranch<InsightsBranch>(
+    //   routes: [
+    //     TypedGoRoute<InsightsRoute>(path: "/insights", name: "insights"),
+    //   ],
+    // ),
 
     //
     // History

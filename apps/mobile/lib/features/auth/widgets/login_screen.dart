@@ -122,7 +122,8 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                           children: [
                             AppCheckbox(
                               value: _rememberMe,
-                              onChanged: (val) => {
+                              onChanged: (val) =>
+                              {
                                 setState(() {
                                   if (val != null) _rememberMe = val;
                                 }),
@@ -143,7 +144,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                       AppButton(
                         onPressed: () {},
                         variant: ButtonVariant.tertiary,
-                        label: "هل نسيت كلمة المرور؟",
+                        labelText: "هل نسيت كلمة المرور؟",
                       ),
                     ],
                   ),
@@ -155,7 +156,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
 
                     child: AppButton(
                       onPressed: isSubmitting ? null : _submit,
-                      label: isSubmitting
+                      labelText: isSubmitting
                           ? "جاري تسجيل الدخول..."
                           : "تسجيل الدخول",
                     ),
@@ -176,7 +177,11 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
 
                       Text(
                         "أو",
-                        style: Theme.of(context).textTheme.labelLarge!.copyWith(
+                        style: Theme
+                            .of(context)
+                            .textTheme
+                            .labelLarge!
+                            .copyWith(
                           fontSize: 18,
                           color: context.appTokens.surfacePrimary,
                         ),
@@ -198,7 +203,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
 
                     child: AppButton(
                       variant: ButtonVariant.secondary,
-                      label: "التسجيل بواسطة جوجل",
+                      labelText: "التسجيل بواسطة جوجل",
                       onPressed: () {},
                     ),
                   ),
@@ -210,7 +215,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
 
                     child: AppButton(
                       variant: ButtonVariant.secondary,
-                      label: "إنشاء حساب جديد",
+                      labelText: "إنشاء حساب جديد",
                       onPressed: () {
                         const SignupRoute().push(context);
                       },

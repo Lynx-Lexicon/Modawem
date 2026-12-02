@@ -1,5 +1,4 @@
 import 'package:material_ui/material_ui.dart';
-
 import 'package:go_router/go_router.dart';
 
 import 'package:modawem_app/core/l10n/app_localizations_extension.dart';
@@ -15,8 +14,8 @@ class AppNavBarShell extends StatelessWidget {
   Widget build(BuildContext context) {
     final destinationByLocation = {
       const HomeRoute().location: AppNavDestinationData(
-        icon: Icons.today_outlined,
-        activeIcon: Icons.today,
+        icon: Icons.home_outlined,
+        activeIcon: Icons.home_rounded,
         label: context.l10n.navBarHome,
       ),
 
@@ -25,16 +24,10 @@ class AppNavBarShell extends StatelessWidget {
         activeIcon: Icons.medication,
         label: context.l10n.navBarMedications,
       ),
-
-      const InsightsRoute().location: AppNavDestinationData(
-        icon: Icons.insights_outlined,
-        activeIcon: Icons.insights,
-        label: context.l10n.navBarInsights,
-      ),
-
+      
       const HistoryRoute().location: AppNavDestinationData(
-        icon: Icons.history_outlined,
-        activeIcon: Icons.history,
+        icon: Icons.calendar_month_outlined,
+        activeIcon: Icons.calendar_month_rounded,
         label: context.l10n.navBarHistory,
       ),
 

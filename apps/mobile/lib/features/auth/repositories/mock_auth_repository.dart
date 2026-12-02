@@ -74,6 +74,8 @@ class MockAuthRepository implements AuthRepository {
   @override
   Future<AuthUserModel?> restoreSession() async {
     // await Future.delayed((const Duration(seconds: 3)));
+    localStore["auth"]["access_token"] = "abc123";
+    localStore["auth"]["refresh_token"] = "abc123-refresh";
 
     final {"access_token": accessToken, "refresh_token": refreshToken} =
         localStore["auth"];

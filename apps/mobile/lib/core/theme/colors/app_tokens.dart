@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:modawem_app/core/theme/colors/app_colors.dart';
+import 'package:modawem_app/core/theme/colors/app_primitives.dart';
 import 'package:theme_tailor_annotation/theme_tailor_annotation.dart';
 
 part 'app_tokens.tailor.dart';
@@ -12,6 +12,7 @@ class AppTokens extends ThemeExtension<AppTokens> with _$AppTokensTailorMixin {
     required this.surfaceSecondary,
     required this.surfaceSecondaryStrong,
     required this.surfaceWhite,
+    required this.surfaceTertiaryWhite,
     required this.surfaceNeutral,
     required this.surfaceDisabled,
     required this.surfaceDanger,
@@ -25,6 +26,7 @@ class AppTokens extends ThemeExtension<AppTokens> with _$AppTokensTailorMixin {
     required this.textAccentStrong,
     required this.textAccentStronger,
     required this.textAccentSubtle,
+    required this.textNeutralSubtler,
     required this.textNeutralStrong,
     required this.textDisabled,
     required this.textError,
@@ -45,6 +47,8 @@ class AppTokens extends ThemeExtension<AppTokens> with _$AppTokensTailorMixin {
   final Color surfaceSecondaryStrong;
   @override
   final Color surfaceWhite;
+  @override
+  final Color surfaceTertiaryWhite;
   @override
   final Color surfaceNeutral;
   @override
@@ -72,6 +76,8 @@ class AppTokens extends ThemeExtension<AppTokens> with _$AppTokensTailorMixin {
   @override
   final Color textAccentSubtle;
   @override
+  final Color textNeutralSubtler;
+  @override
   final Color textNeutralStrong;
   @override
   final Color textDisabled;
@@ -93,6 +99,7 @@ class AppTokens extends ThemeExtension<AppTokens> with _$AppTokensTailorMixin {
     surfaceSecondary: AppPrimitives.teal500,
     surfaceSecondaryStrong: AppPrimitives.teal200,
     surfaceWhite: AppPrimitives.gold950,
+    surfaceTertiaryWhite: AppPrimitives.blue950,
     surfaceNeutral: AppPrimitives.gray900,
     surfaceDisabled: AppPrimitives.gray900,
     surfaceDanger: AppPrimitives.red600,
@@ -107,6 +114,7 @@ class AppTokens extends ThemeExtension<AppTokens> with _$AppTokensTailorMixin {
     textAccentStrong: AppPrimitives.gold700,
     textAccentStronger: AppPrimitives.gold500,
     textAccentSubtle: AppPrimitives.gold700,
+    textNeutralSubtler: AppPrimitives.gray900,
     textNeutralStrong: AppPrimitives.gray500,
     textDisabled: AppPrimitives.gray700,
     textError: AppPrimitives.red400,

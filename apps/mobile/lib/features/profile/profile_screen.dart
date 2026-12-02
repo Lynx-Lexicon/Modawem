@@ -29,7 +29,7 @@ class ProfileScreen extends ConsumerWidget {
 
             AppButton(
               variant: ButtonVariant.secondary,
-              label: isLoggingOut ? "جاري تسجيل الخروج..." : "تسجيل الخروج",
+              labelText: isLoggingOut ? "جاري تسجيل الخروج..." : "تسجيل الخروج",
               onPressed: isLoggingOut
                   ? null
                   : ref.read(authControllerProvider.notifier).logout,

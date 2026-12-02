@@ -38,16 +38,6 @@ RouteBase get $appNavBarShellRoute => StatefulShellRouteData.$route(
     StatefulShellBranchData.$branch(
       routes: [
         GoRouteData.$route(
-          path: '/insights',
-          name: 'insights',
-          hasOverriddenOnExit: false,
-          factory: $InsightsRoute._fromState,
-        ),
-      ],
-    ),
-    StatefulShellBranchData.$branch(
-      routes: [
-        GoRouteData.$route(
           path: '/history',
           name: 'history',
           hasOverriddenOnExit: false,
@@ -99,26 +89,6 @@ mixin $MedicationsRoute on GoRouteData {
 
   @override
   String get location => GoRouteData.$location('/medications');
-
-  @override
-  void go(BuildContext context) => context.go(location);
-
-  @override
-  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
-
-  @override
-  void pushReplacement(BuildContext context) =>
-      context.pushReplacement(location);
-
-  @override
-  void replace(BuildContext context) => context.replace(location);
-}
-
-mixin $InsightsRoute on GoRouteData {
-  static InsightsRoute _fromState(GoRouterState state) => const InsightsRoute();
-
-  @override
-  String get location => GoRouteData.$location('/insights');
 
   @override
   void go(BuildContext context) => context.go(location);

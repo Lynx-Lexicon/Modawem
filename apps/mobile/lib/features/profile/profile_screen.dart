@@ -1,8 +1,11 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:modawem_app/core/l10n/app_localizations_extension.dart';
+import 'package:modawem_app/core/theme/colors/app_tokens.dart';
 import 'package:modawem_app/features/auth/controllers/auth_controller.dart';
 import 'package:modawem_app/shared/widgets/app_button.dart';
+import 'package:modawem_app/shared/widgets/app_header.dart';
+import 'package:modawem_app/shared/widgets/placeholder_page_content.dart';
 
 class ProfileScreen extends ConsumerWidget {
   const ProfileScreen({super.key});
@@ -18,24 +21,32 @@ class ProfileScreen extends ConsumerWidget {
     final isLoggingOut = isLoading || (hasValue && value == null);
 
     return Scaffold(
-      appBar: AppBar(title: Text(context.l10n.navBarProfile)),
+      appBar: const AppHeader(
+        child: PlaceholderPageContent(labelText: "حسابي"),
+      ),
 
-      body: Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
+      body: Stack(
+        alignment: Alignment.center,
+        fit: StackFit.expand,
 
-          children: [
-            Text(context.l10n.navBarProfile),
+        children: [
+          Center(child: Text(context.l10n.navBarProfile)),
 
-            AppButton(
+          Positioned(
+            bottom: 10,
+            left: 20,
+            right: 20,
+
+            child: AppButton(
               variant: ButtonVariant.secondary,
               labelText: isLoggingOut ? "جاري تسجيل الخروج..." : "تسجيل الخروج",
               onPressed: isLoggingOut
                   ? null
                   : ref.read(authControllerProvider.notifier).logout,
+              fgColor: context.appTokens.surfaceSecondaryStrong,
             ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }

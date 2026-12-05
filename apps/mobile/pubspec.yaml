@@ -81,6 +81,7 @@ flutter:
     - assets/images/modawem_logo_text.svg
     - assets/images/modawem_logo.svg
     - assets/images/welcome_bg_pattern.svg
+    - assets/images/header_bg_pattern.svg
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images
@@ -97,7 +98,7 @@ flutter:
     - family: Beiruti
       fonts:
         - asset: assets/fonts/beiruti_variable.ttf
-        
+
   #
   # For details regarding fonts from package dependencies,
   # see https://flutter.dev/to/font-from-package

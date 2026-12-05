@@ -1,5 +1,8 @@
 import 'package:material_ui/material_ui.dart';
+
 import 'package:modawem_app/core/l10n/app_localizations_extension.dart';
+import 'package:modawem_app/shared/widgets/app_header.dart';
+import 'package:modawem_app/shared/widgets/placeholder_page_content.dart';
 
 class MedicationsScreen extends StatelessWidget {
   const MedicationsScreen({super.key});
@@ -7,7 +10,9 @@ class MedicationsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text(context.l10n.navBarMedications)),
+      appBar: const AppHeader(
+        child: PlaceholderPageContent(labelText: "أدويتي"),
+      ),
 
       body: Center(child: Text(context.l10n.navBarMedications)),
     );

@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:modawem_app/core/theme/colors/app_primitives.dart';
 import 'package:theme_tailor_annotation/theme_tailor_annotation.dart';
+
+import 'package:modawem_app/core/theme/colors/app_primitives.dart';
 
 part 'app_tokens.tailor.dart';
 

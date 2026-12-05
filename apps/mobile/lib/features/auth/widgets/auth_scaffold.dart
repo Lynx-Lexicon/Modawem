@@ -20,10 +20,12 @@ class AuthScaffold extends StatelessWidget {
       body: Stack(
         children: [
           Positioned.fill(
-            child: SvgPicture.asset(
-              "assets/images/welcome_bg_pattern.svg",
-              alignment: Alignment.topCenter,
-              fit: BoxFit.cover,
+            child: IgnorePointer(
+              child: SvgPicture.asset(
+                "assets/images/welcome_bg_pattern.svg",
+                alignment: Alignment.topCenter,
+                fit: BoxFit.cover,
+              ),
             ),
           ),
 

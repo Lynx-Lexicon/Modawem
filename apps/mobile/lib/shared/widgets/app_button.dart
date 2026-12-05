@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+
 import 'package:modawem_app/core/theme/colors/app_tokens.dart';
 
 enum ButtonVariant { primary, secondary, tertiary }
@@ -24,6 +25,7 @@ class AppButton extends StatelessWidget {
     this._labelText,
     this._bgColor,
     this._fgColor,
+    this._padding,
   }) : assert(
          (_label != null) ^ (_labelText != null),
          "You have to pass either a label widget or a labelText string, but not both!",
@@ -35,6 +37,7 @@ class AppButton extends StatelessWidget {
   final Widget? _label;
   final Color? _bgColor;
   final Color? _fgColor;
+  final EdgeInsetsGeometry? _padding;
 
   @override
   Widget build(BuildContext context) {
@@ -52,27 +55,30 @@ class AppButton extends StatelessWidget {
       ButtonVariant.tertiary: VariantConfig(fgColor: tokens.textAccent),
     };
 
-    final VariantConfig(:bgColor, :fgColor, :disabledBgColor) =
+    var VariantConfig(:bgColor, :fgColor, :disabledBgColor) =
         buttonConfigMap[_variant]!;
+
+    fgColor = _fgColor ?? fgColor;
+    bgColor = _bgColor ?? bgColor;
 
     return TextButton(
       onPressed: _onPressed,
       style: TextButton.styleFrom(
-        backgroundColor: _bgColor ?? bgColor,
+        backgroundColor: bgColor,
         disabledBackgroundColor: disabledBgColor,
-        foregroundColor: _fgColor ?? fgColor,
+        foregroundColor: fgColor,
         disabledForegroundColor: isDisabled && _variant != ButtonVariant.primary
             ? tokens.surfaceDisabled
             : null,
         side: _variant == ButtonVariant.secondary
             ? BorderSide(
-                color: !isDisabled
-                    ? tokens.surfacePrimary
-                    : tokens.surfaceDisabled,
+                color: !isDisabled ? fgColor : tokens.surfaceDisabled,
                 width: 2,
               )
             : null,
-        padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 10),
+        padding:
+            _padding ??
+            const EdgeInsets.symmetric(horizontal: 15, vertical: 10),
         textStyle: Theme.of(context).textTheme.labelLarge!
             .copyWith(fontSize: 20, fontWeight: FontWeight.bold),
       ),
@@ -82,7 +88,7 @@ class AppButton extends StatelessWidget {
           ? Container(
               decoration: BoxDecoration(
                 border: BoxBorder.fromLTRB(
-                  bottom: BorderSide(width: 2, color: _fgColor ?? fgColor),
+                  bottom: BorderSide(width: 2, color: fgColor),
                 ),
               ),
 
